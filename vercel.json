@@ -2,17 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
-    {
-      "source": "/card",
-      "destination": "/?utm_source=business-card&utm_medium=qr&utm_campaign=print",
-      "permanent": false
-    },
-    {
-      "source": "/postcard",
-      "destination": "/?utm_source=postcard&utm_medium=qr&utm_campaign=print",
-      "permanent": false
-    }
+  "rewrites": [
+    { "source": "/postcard", "destination": "/card.html" }
   ],
   "headers": [
     {

@@ -107,7 +107,13 @@ footer.mc-footer {
   max-width: 1200px; margin: 0 auto 44px;
   display: grid; grid-template-columns: 1.6fr 1fr 1.3fr 1fr; gap: 40px;
 }
-.mc-footer .mc-footer-brand img { height: 72px; width: auto; display: block; margin-bottom: 16px; background: #fff; border-radius: 14px; padding: 6px 8px; box-sizing: content-box; } /* the navy wordmark disappears on the dark footer without a light tile */
+/* Same lockup as the header (cut-out brain + live text), never the square
+   logo.png: on the dark footer that needed a white tile, which looked pasted on.
+   A thin light outline keeps the brain's navy half from sinking into the background. */
+.mc-footer .mc-footer-logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; margin-bottom: 18px; }
+.mc-footer .mc-footer-logo img { height: 46px; width: auto; display: block; filter: drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 10px rgba(89,179,154,.3)); }
+.mc-footer .mc-word { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -.3px; color: #fff; }
+.mc-footer .mc-word span { color: #59B39A; }
 .mc-footer .mc-footer-brand p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.55); max-width: 290px; margin: 0; }
 .mc-footer .mc-footer-brand .mc-entity { font-size: 12px; color: rgba(255,255,255,.38); margin-top: 14px; }
 .mc-footer h4 {
