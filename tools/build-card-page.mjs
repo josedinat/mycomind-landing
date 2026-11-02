@@ -7,7 +7,9 @@
  *   node tools/build-card-page.mjs && node tools/sync-chrome.mjs
  *
  * Whoever lands here just scanned a printed piece on a phone and does not know
- * the product yet. Two stages, kept visibly apart: (1) choose your kind of
+ * the product yet. First a hero that says in one screen what My-CoMind is
+ * (audit feedback: "it's not clear what the product does"). Then two stages,
+ * kept visibly apart: (1) choose your kind of
  * work on the brain; (2) one panel shows that profile — the one-minute intro,
  * the examples and its call to action — swapped in place, no trip to another
  * page. Content per role comes from roles-data.mjs (the
@@ -25,8 +27,7 @@ const GENERAL = {
   slug: 'all', icon: 'fa-users', name: ['Everyone', 'Todos'],
   h1: ['Walk into every conversation <span class="grad">knowing where you left off.</span>', 'Chegue em cada conversa <span class="grad">sabendo onde parou.</span>'],
   sub: ['After a meeting, say or type what happened. Before the next one, just ask.', 'Depois da reunião, fale ou escreva o que aconteceu. Antes da próxima, é só perguntar.'],
-  // Same screen as the printed postcard, so the scan feels like a continuation.
-  hero: ['/features/images/phone-workspace.jpg', 1170, 1992, 'A project page on the phone: where it stands, the decisions in effect and what is still open'], heroPhone: true,
+  hero: ['/features/images/workspace.jpg', 2880, 1800, 'A project page: where it stands, its current focus, the next step, and an answer with its sources'],
   steps: [
     { t: ['Say it once', 'Fale uma vez só'], d: ['Two minutes after the conversation — by voice, text or recording.', 'Dois minutos depois da conversa — por voz, texto ou gravação.'], img: ['sales-capture.jpg', 780, 1688, 'A visit note typed on the phone'], phone: true },
     { t: ['It finds its place', 'Ela encontra o seu lugar'], d: ['Each note joins the client, project or person it belongs to. No folders.', 'Cada nota entra no cliente, projeto ou pessoa a que pertence. Sem pastas.'], img: ['mentors-workspace.jpg', 1400, 672, 'One startup’s page: where things stand, written from the mentor’s notes'] },
@@ -157,9 +158,25 @@ const html = `<!DOCTYPE html>
   <style>
     [data-v][hidden] { display: none !important; }
 
+    /* ---- hero: what My-CoMind is, in one screen ---- */
+    .intro { background: linear-gradient(160deg, #f0f6ff 0%, var(--white) 65%); padding: 28px 0 56px; }
+    .intro-top { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    /* text only, centred: the product screens come right after, per line of work */
+    .intro-body { max-width: 860px; margin: 0 auto; text-align: center; }
+    /* same voice as the "in one minute" kicker below: real logo, site font, no caps */
+    .intro-kicker { display: inline-flex; align-items: center; gap: 10px; font: 600 16px 'Poppins', sans-serif; color: var(--charcoal); margin-bottom: 14px; }
+    .intro-kicker img { height: 26px; width: auto; }
+    .intro h1 { font-family: 'Poppins', sans-serif; font-size: clamp(34px, 5vw, 56px); font-weight: 800; line-height: 1.08; letter-spacing: -1.4px; margin-bottom: 16px; }
+    .intro .sub { font-size: 18.5px; color: var(--text-muted); line-height: 1.65; max-width: 34em; margin: 0 auto; }
+    .intro .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    .what { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+    .what li { background: #fff; border: 1px solid var(--gray-light); border-radius: 16px; padding: 18px 20px; text-align: left; }
+    .what i { color: var(--blue); font-size: 16px; }
+    .what strong { display: block; font: 700 16px 'Poppins', sans-serif; color: var(--charcoal); margin: 8px 0 4px; }
+    .what li > span { font-size: 14.5px; color: var(--text-muted); line-height: 1.55; }
+
     /* ---- stage 1: choose your kind of work ---- */
-    .pick-stage { background: linear-gradient(160deg, #f0f6ff 0%, var(--white) 70%); padding: 28px 0 64px; scroll-margin-top: var(--mc-header-h, 68px); }
-    .pick-top { display: flex; justify-content: flex-end; }
+    .pick-stage { background: var(--white); border-top: 1px solid var(--gray-light); padding: 48px 0 64px; scroll-margin-top: var(--mc-header-h, 68px); }
     .stage-head { text-align: center; margin-top: 4px; }
     .stage-n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--charcoal); color: #fff; font: 700 14px 'Poppins', sans-serif; flex-shrink: 0; }
     .stage-head h2 { font-family: 'Poppins', sans-serif; font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; line-height: 1.2; margin-top: 12px; }
@@ -224,10 +241,18 @@ const html = `<!DOCTYPE html>
       .ex.flip .ex-text { order: 0; }
     }
     @media (max-width: 640px) {
-      .pick-stage { padding: 20px 0 52px; }
+      .intro { padding: 20px 0 40px; }
+      .intro-body { text-align: left; }
+      .what { grid-template-columns: 1fr; gap: 10px; margin-top: 26px; }
+      .what li { display: grid; grid-template-columns: 22px 1fr; column-gap: 12px; padding: 12px 14px; }
+      .what li > span { font-size: 14px; }
+      .intro-kicker { font-size: 15px; }
+      .what i { grid-row: span 2; margin-top: 4px; }
+      .what strong { margin: 0 0 2px; }
+      .intro .btns .btn { width: 100%; }
+      .pick-stage { padding: 36px 0 52px; }
       .profile { padding: 22px 18px 28px; }
       /* phone: number + kicker on the first line; the profile pill and "Change" below */
-      .pick-top { margin-bottom: 10px; }
       .profile-head { flex-wrap: wrap; gap: 10px; }
       .profile-head .stage-n { width: 26px; height: 26px; font-size: 13px; }
       .profile-who { display: contents; }
@@ -249,12 +274,34 @@ const html = `<!DOCTYPE html>
 <!-- SITE-HEADER:START (generated by tools/sync-chrome.mjs — edit partials/header.html) -->
 <!-- SITE-HEADER:END -->
 
+  <!-- HERO — what it is, before anything else. Approved home line (2026-10-26);
+       Capture / Connect / Prepare are the postcard's three words, so print and page agree. -->
+  <header class="intro">
+    <div class="container">
+      <div class="intro-top">
+        <div class="lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-set="en">English</button><button type="button" data-set="pt">Português</button></div>
+      </div>
+      <div class="intro-body">
+          <div class="intro-kicker"><img src="/assets/brain-logo.webp" alt="" width="558" height="509">${L(['AI memory for your conversations', 'Memória com IA para as suas conversas'])}</div>
+          <h1>${L(['Never lose the thread <span class="grad">of your thinking.</span>', 'Nunca perca o fio <span class="grad">do seu pensamento.</span>'])}</h1>
+          <p class="sub">${L(['Your conversations, decisions and promises — remembered, connected, and ready when you need them.', 'Suas conversas, decisões e promessas — lembradas, conectadas e prontas quando você precisar.'])}</p>
+          <!-- what it does, in the postcard's three words -->
+          <ul class="what">
+            <li><i class="fas fa-microphone"></i><strong>${L(['Capture', 'Registre'])}</strong><span>${L(['Record, type or say it after a conversation.', 'Grave, escreva ou fale depois de uma conversa.'])}</span></li>
+            <li><i class="fas fa-diagram-project"></i><strong>${L(['Connect', 'Conecte'])}</strong><span>${L(['It joins the client, project or person it belongs to.', 'Ela entra no cliente, projeto ou pessoa certa.'])}</span></li>
+            <li><i class="fas fa-compass"></i><strong>${L(['Prepare', 'Prepare-se'])}</strong><span>${L(['Before the next one, see what changed and what is open.', 'Antes da próxima, veja o que mudou e o que está aberto.'])}</span></li>
+          </ul>
+          <div class="btns">
+            <a href="https://app.my-comind.com/" class="btn btn-solid" target="_blank" rel="noopener">${START} <i class="fas fa-arrow-right"></i></a>
+            <a href="#pick" class="btn btn-ghost to-pick">${L(['See it for your work', 'Veja no seu trabalho'])} <i class="fas fa-arrow-down"></i></a>
+          </div>
+      </div>
+    </div>
+  </header>
+
   <!-- STAGE 1 — choose. Nothing else competes with the brain here. -->
   <section class="pick-stage" id="pick">
     <div class="container">
-      <div class="pick-top">
-        <div class="lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-set="en">English</button><button type="button" data-set="pt">Português</button></div>
-      </div>
       <div class="stage-head">
         <span class="stage-n" aria-hidden="true">1</span>
         <h2>${L(['See it for your kind of work', 'Veja no seu tipo de trabalho'])}</h2>
@@ -344,7 +391,7 @@ ${brain()}
     picks.forEach(function (el) {
       el.addEventListener('click', function (e) { e.preventDefault(); pick(el.getAttribute('data-pick'), true); });
     });
-    document.querySelectorAll('.change').forEach(function (a) {
+    document.querySelectorAll('.change, .to-pick').forEach(function (a) {
       a.addEventListener('click', function (e) { e.preventDefault(); document.getElementById('pick').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     });
     pick(location.hash && location.hash !== '#pick' ? location.hash.slice(1) : 'all', false);

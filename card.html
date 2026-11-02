@@ -34,9 +34,25 @@
   <style>
     [data-v][hidden] { display: none !important; }
 
+    /* ---- hero: what My-CoMind is, in one screen ---- */
+    .intro { background: linear-gradient(160deg, #f0f6ff 0%, var(--white) 65%); padding: 28px 0 56px; }
+    .intro-top { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    /* text only, centred: the product screens come right after, per line of work */
+    .intro-body { max-width: 860px; margin: 0 auto; text-align: center; }
+    /* same voice as the "in one minute" kicker below: real logo, site font, no caps */
+    .intro-kicker { display: inline-flex; align-items: center; gap: 10px; font: 600 16px 'Poppins', sans-serif; color: var(--charcoal); margin-bottom: 14px; }
+    .intro-kicker img { height: 26px; width: auto; }
+    .intro h1 { font-family: 'Poppins', sans-serif; font-size: clamp(34px, 5vw, 56px); font-weight: 800; line-height: 1.08; letter-spacing: -1.4px; margin-bottom: 16px; }
+    .intro .sub { font-size: 18.5px; color: var(--text-muted); line-height: 1.65; max-width: 34em; margin: 0 auto; }
+    .intro .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    .what { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+    .what li { background: #fff; border: 1px solid var(--gray-light); border-radius: 16px; padding: 18px 20px; text-align: left; }
+    .what i { color: var(--blue); font-size: 16px; }
+    .what strong { display: block; font: 700 16px 'Poppins', sans-serif; color: var(--charcoal); margin: 8px 0 4px; }
+    .what li > span { font-size: 14.5px; color: var(--text-muted); line-height: 1.55; }
+
     /* ---- stage 1: choose your kind of work ---- */
-    .pick-stage { background: linear-gradient(160deg, #f0f6ff 0%, var(--white) 70%); padding: 28px 0 64px; scroll-margin-top: var(--mc-header-h, 68px); }
-    .pick-top { display: flex; justify-content: flex-end; }
+    .pick-stage { background: var(--white); border-top: 1px solid var(--gray-light); padding: 48px 0 64px; scroll-margin-top: var(--mc-header-h, 68px); }
     .stage-head { text-align: center; margin-top: 4px; }
     .stage-n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--charcoal); color: #fff; font: 700 14px 'Poppins', sans-serif; flex-shrink: 0; }
     .stage-head h2 { font-family: 'Poppins', sans-serif; font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; line-height: 1.2; margin-top: 12px; }
@@ -101,10 +117,18 @@
       .ex.flip .ex-text { order: 0; }
     }
     @media (max-width: 640px) {
-      .pick-stage { padding: 20px 0 52px; }
+      .intro { padding: 20px 0 40px; }
+      .intro-body { text-align: left; }
+      .what { grid-template-columns: 1fr; gap: 10px; margin-top: 26px; }
+      .what li { display: grid; grid-template-columns: 22px 1fr; column-gap: 12px; padding: 12px 14px; }
+      .what li > span { font-size: 14px; }
+      .intro-kicker { font-size: 15px; }
+      .what i { grid-row: span 2; margin-top: 4px; }
+      .what strong { margin: 0 0 2px; }
+      .intro .btns .btn { width: 100%; }
+      .pick-stage { padding: 36px 0 52px; }
       .profile { padding: 22px 18px 28px; }
       /* phone: number + kicker on the first line; the profile pill and "Change" below */
-      .pick-top { margin-bottom: 10px; }
       .profile-head { flex-wrap: wrap; gap: 10px; }
       .profile-head .stage-n { width: 26px; height: 26px; font-size: 13px; }
       .profile-who { display: contents; }
@@ -150,12 +174,34 @@
 </header>
 <!-- SITE-HEADER:END -->
 
+  <!-- HERO — what it is, before anything else. Approved home line (2026-10-26);
+       Capture / Connect / Prepare are the postcard's three words, so print and page agree. -->
+  <header class="intro">
+    <div class="container">
+      <div class="intro-top">
+        <div class="lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-set="en">English</button><button type="button" data-set="pt">Português</button></div>
+      </div>
+      <div class="intro-body">
+          <div class="intro-kicker"><img src="/assets/brain-logo.webp" alt="" width="558" height="509"><span data-l="en">AI memory for your conversations</span><span data-l="pt">Memória com IA para as suas conversas</span></div>
+          <h1><span data-l="en">Never lose the thread <span class="grad">of your thinking.</span></span><span data-l="pt">Nunca perca o fio <span class="grad">do seu pensamento.</span></span></h1>
+          <p class="sub"><span data-l="en">Your conversations, decisions and promises — remembered, connected, and ready when you need them.</span><span data-l="pt">Suas conversas, decisões e promessas — lembradas, conectadas e prontas quando você precisar.</span></p>
+          <!-- what it does, in the postcard's three words -->
+          <ul class="what">
+            <li><i class="fas fa-microphone"></i><strong><span data-l="en">Capture</span><span data-l="pt">Registre</span></strong><span><span data-l="en">Record, type or say it after a conversation.</span><span data-l="pt">Grave, escreva ou fale depois de uma conversa.</span></span></li>
+            <li><i class="fas fa-diagram-project"></i><strong><span data-l="en">Connect</span><span data-l="pt">Conecte</span></strong><span><span data-l="en">It joins the client, project or person it belongs to.</span><span data-l="pt">Ela entra no cliente, projeto ou pessoa certa.</span></span></li>
+            <li><i class="fas fa-compass"></i><strong><span data-l="en">Prepare</span><span data-l="pt">Prepare-se</span></strong><span><span data-l="en">Before the next one, see what changed and what is open.</span><span data-l="pt">Antes da próxima, veja o que mudou e o que está aberto.</span></span></li>
+          </ul>
+          <div class="btns">
+            <a href="https://app.my-comind.com/" class="btn btn-solid" target="_blank" rel="noopener"><span data-l="en">Get Started Free</span><span data-l="pt">Comece grátis</span> <i class="fas fa-arrow-right"></i></a>
+            <a href="#pick" class="btn btn-ghost to-pick"><span data-l="en">See it for your work</span><span data-l="pt">Veja no seu trabalho</span> <i class="fas fa-arrow-down"></i></a>
+          </div>
+      </div>
+    </div>
+  </header>
+
   <!-- STAGE 1 — choose. Nothing else competes with the brain here. -->
   <section class="pick-stage" id="pick">
     <div class="container">
-      <div class="pick-top">
-        <div class="lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-set="en">English</button><button type="button" data-set="pt">Português</button></div>
-      </div>
       <div class="stage-head">
         <span class="stage-n" aria-hidden="true">1</span>
         <h2><span data-l="en">See it for your kind of work</span><span data-l="pt">Veja no seu tipo de trabalho</span></h2>
@@ -214,7 +260,7 @@
               <a href="https://app.my-comind.com/" class="btn btn-solid" target="_blank" rel="noopener"><span data-l="en">Get Started Free</span><span data-l="pt">Comece grátis</span> <i class="fas fa-arrow-right"></i></a>
               <p class="fine"><span data-l="en">Free plan · No credit card</span><span data-l="pt">Plano gratuito · Sem cartão</span></p>
             </div>
-            <figure class="ex-shot narrow"><img src="/features/images/phone-workspace.jpg" width="1170" height="1992" alt="A project page on the phone: where it stands, the decisions in effect and what is still open"></figure>
+            <figure class="ex-shot"><img src="/features/images/workspace.jpg" width="2880" height="1800" alt="A project page: where it stands, its current focus, the next step, and an answer with its sources"></figure>
           </div>
           <h2 class="ex-title"><span data-l="en">How it works</span><span data-l="pt">Como funciona</span></h2>
           <div class="ex-list">
@@ -654,7 +700,7 @@
     picks.forEach(function (el) {
       el.addEventListener('click', function (e) { e.preventDefault(); pick(el.getAttribute('data-pick'), true); });
     });
-    document.querySelectorAll('.change').forEach(function (a) {
+    document.querySelectorAll('.change, .to-pick').forEach(function (a) {
       a.addEventListener('click', function (e) { e.preventDefault(); document.getElementById('pick').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     });
     pick(location.hash && location.hash !== '#pick' ? location.hash.slice(1) : 'all', false);
