@@ -134,6 +134,7 @@
     .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
     .f-grid.flip .f-shot { order: 2; }
     .f-shot img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--gray-light); box-shadow: 0 24px 60px rgba(0,0,0,.09); background: #fff; display: block; }
+    .f-shot.video video { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--gray-light); box-shadow: 0 24px 60px rgba(0,0,0,.09); background: #fff; }
     .f-shot.narrow { max-width: 380px; justify-self: center; width: 100%; }
     .f-shot figcaption { font-size: 13px; color: var(--text-muted); margin-top: 12px; font-style: italic; text-align: center; }
     .f-body h3 { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; margin: 26px 0 10px; }
@@ -306,6 +307,7 @@
             <h3><i class="fas fa-circle-dot" style="color:#E05555;font-size:14px"></i> Live Capture, in the browser</h3>
             <p>Record a meeting, a class or yourself thinking out loud. Tick <strong>"Also capture this device's audio"</strong> and the other people on an online call are recorded too.</p>
             <ul class="pts">
+              <li><i class="fas fa-check"></i><span><strong>What you already know comes back while you talk:</strong> past decisions on the subject, with their date. Or ask, mid-meeting. <a href="#new">See it</a></span></li>
               <li><i class="fas fa-check"></i><span><strong>Decisions, actions and open questions appear while you are still talking</strong> — the first ones after about a minute.</span></li>
               <li><i class="fas fa-check"></i><span><strong>One recording is one memory</strong>, never a pile of fragments.</span></li>
               <li><i class="fas fa-check"></i><span>When others were recorded, you are asked whether everyone agreed — and can keep only the transcript.</span></li>
@@ -316,6 +318,7 @@
             <h3><i class="fas fa-circle-dot" style="color:#E05555;font-size:14px"></i> Live Capture, no navegador</h3>
             <p>Grave uma reunião, uma aula ou você mesmo pensando em voz alta. Marque <strong>"Also capture this device's audio"</strong> e as outras pessoas de uma chamada online também são gravadas.</p>
             <ul class="pts">
+              <li><i class="fas fa-check"></i><span><strong>O que você já sabe volta enquanto você fala:</strong> decisões anteriores sobre o assunto, com a data. Ou pergunte, no meio da reunião. <a href="#new">Veja</a></span></li>
               <li><i class="fas fa-check"></i><span><strong>Decisões, ações e perguntas em aberto aparecem enquanto você ainda está falando</strong> — as primeiras depois de cerca de um minuto.</span></li>
               <li><i class="fas fa-check"></i><span><strong>Uma gravação é uma memória</strong>, nunca um monte de pedaços.</span></li>
               <li><i class="fas fa-check"></i><span>Quando outras pessoas foram gravadas, o app pergunta se todos concordaram — e você pode guardar só a transcrição.</span></li>
@@ -603,29 +606,33 @@
   <section class="feature new-band" id="new">
     <div class="container reveal">
       <div class="f-head">
-        <div class="f-label">07 · <span class="new-badge"><i class="fas fa-wand-magic-sparkles"></i><span data-l="en">New in October 2026</span><span data-l="pt">Novo em outubro de 2026</span></span></div>
-        <h2 data-l="en">Ask a memory. <span class="grad">Hand over the answer.</span></h2>
-        <h2 data-l="pt">Pergunte a uma memória. <span class="grad">Entregue a resposta.</span></h2>
+        <div class="f-label">07 · <span class="new-badge"><i class="fas fa-wand-magic-sparkles"></i><span data-l="en">New in December 2026</span><span data-l="pt">Novo em dezembro de 2026</span></span></div>
+        <h2 data-l="en">Contextual Intelligence. <span class="grad">Your past, in the meeting.</span></h2>
+        <h2 data-l="pt">Contextual Intelligence. <span class="grad">Seu histórico, na reunião.</span></h2>
       </div>
-      <div class="f-grid">
-        <figure class="f-shot narrow"><img src="/release-notes/2026-10/ask-this-memory.jpg" alt="The Ask this memory panel answering what was decided and what was left open" width="335" height="600" loading="lazy"></figure>
-        <div class="f-body">
-          <div data-l="en">
-            <h3>Ask this memory</h3>
-            <p>Every memory has its own conversation. Ask an hour-long meeting what was decided, what was left open, who agreed to what — or debate it. It answers from the <strong>whole memory</strong>, not just the summary, and tells you when something isn't in it. The conversation stays with the memory for when you come back.</p>
-            <h3>Create report</h3>
-            <p>Turn any chat — about a memory, a workspace, a project or everything — into the document you were working towards: the key points, a step-by-step, a brief. Edit it, or ask for a different version, then share a link that can be saved as a PDF. The reader sees the report, never the conversation.</p>
-          </div>
-          <div data-l="pt">
-            <h3>Ask this memory</h3>
-            <p>Cada memória tem a sua própria conversa. Pergunte a uma reunião de uma hora o que foi decidido, o que ficou em aberto, quem combinou o quê — ou discuta. A resposta vem da <strong>memória inteira</strong>, não só do resumo, e ela avisa quando o assunto não está lá. A conversa fica guardada com a memória para quando você voltar.</p>
-            <h3>Create report</h3>
-            <p>Transforme qualquer chat — sobre uma memória, um workspace, um projeto ou tudo — no documento que você estava construindo: os pontos principais, um passo a passo, um resumo. Edite ou peça outra versão, e compartilhe um link que pode ser salvo em PDF. Quem recebe vê o relatório, nunca a conversa.</p>
-          </div>
-          <figure class="f-shot" style="margin-top:20px"><img src="/release-notes/2026-10/chat-report.jpg" alt="A shared report with a title, summary, next steps and open points" width="736" height="740" loading="lazy"></figure>
-          <a href="/release-notes#v1-5" class="more-link"><span data-l="en">How to use them</span><span data-l="pt">Como usar</span> <i class="fas fa-arrow-right" style="font-size:12px"></i></a>
+      <div data-l="en"><figure class="f-shot video"><video controls playsinline preload="none" poster="/release-notes/2026-12/poster-en.jpg" width="1280" height="720" aria-label="My-CoMind bringing a past decision to the screen during a meeting, then answering a question"><source src="/release-notes/2026-12/continuity-en.mp4" type="video/mp4"></video></figure></div>
+      <div data-l="pt"><figure class="f-shot video"><video controls playsinline preload="none" poster="/release-notes/2026-12/poster-pt.jpg" width="1280" height="720" aria-label="O My-CoMind trazendo uma decisão antiga para a tela durante uma reunião e depois respondendo uma pergunta"><source src="/release-notes/2026-12/continuity-pt.mp4" type="video/mp4"></video></figure></div>
+      <div class="ways" style="margin-top:28px">
+        <div class="way">
+          <div class="way-icon" style="background:rgba(0,102,204,.1);color:var(--blue)"><i class="fas fa-clock-rotate-left"></i></div>
+          <h4 data-l="en">It brings it up</h4><h4 data-l="pt">Ele traz sozinho</h4>
+          <p data-l="en">Talk about something you already recorded and the note appears, with its date, while you are still talking.</p>
+          <p data-l="pt">Fale de algo que você já registrou e a nota aparece, com a data, enquanto você ainda está falando.</p>
+        </div>
+        <div class="way">
+          <div class="way-icon" style="background:rgba(0,201,167,.12);color:#00957C"><i class="fas fa-file-lines"></i></div>
+          <h4 data-l="en">Always from the source</h4><h4 data-l="pt">Sempre da fonte</h4>
+          <p data-l="en">Every note is a line you recorded. One tap opens the original, without stopping the recording.</p>
+          <p data-l="pt">Cada nota é uma linha que você registrou. Um toque abre o original, sem parar a gravação.</p>
+        </div>
+        <div class="way">
+          <div class="way-icon" style="background:rgba(155,126,189,.14);color:#6B4F8E"><i class="fas fa-magnifying-glass"></i></div>
+          <h4 data-l="en">Or just ask</h4><h4 data-l="pt">Ou pergunte</h4>
+          <p data-l="en">"Any updates on this?" Type it, or tap Latest on this subject. Newest first, with dates.</p>
+          <p data-l="pt">"Quais as atualizações?" Digite, ou toque em Latest on this subject. Do mais recente ao mais antigo, com datas.</p>
         </div>
       </div>
+      <a href="/release-notes#v1-14" class="more-link"><span data-l="en">How to use it</span><span data-l="pt">Como usar</span> <i class="fas fa-arrow-right" style="font-size:12px"></i></a>
     </div>
   </section>
 

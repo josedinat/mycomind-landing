@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Release Notes — What's New in My-CoMind | My-CoMind</title>
-  <meta name="description" content="Everything new in My-CoMind, release by release: Ask this memory, chat reports, Microsoft Teams meetings, organization seats, Live Meeting Capture, the desktop agent and more.">
+  <meta name="description" content="Everything new in My-CoMind, release by release: Contextual Intelligence in Live Capture, Ask this memory, chat reports, Microsoft Teams meetings, organization seats, Live Meeting Capture, the desktop agent and more.">
   <meta name="author" content="MY-COMIND INC.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.my-comind.com/release-notes">
 
   <meta property="og:title" content="Release Notes — What's New in My-CoMind">
   <meta property="og:description" content="Everything new in My-CoMind, release by release.">
-  <meta property="og:image" content="https://www.my-comind.com/release-notes/2026-10/chat-report.jpg">
+  <meta property="og:image" content="https://www.my-comind.com/release-notes/2026-12/poster-en.jpg">
   <meta property="og:url" content="https://www.my-comind.com/release-notes">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_CA">
@@ -37,8 +37,8 @@
     "name": "Release Notes — What's New in My-CoMind",
     "url": "https://www.my-comind.com/release-notes",
     "description": "Everything new in My-CoMind, release by release.",
-    "dateModified": "2026-10-06",
-    "primaryImageOfPage": "https://www.my-comind.com/release-notes/2026-10/chat-report.jpg",
+    "dateModified": "2026-12-18",
+    "primaryImageOfPage": "https://www.my-comind.com/release-notes/2026-12/poster-en.jpg",
     "about": { "@type": "SoftwareApplication", "name": "My-CoMind", "url": "https://www.my-comind.com/features" },
     "publisher": { "@type": "Organization", "name": "MY-COMIND INC.", "url": "https://www.my-comind.com/" }
   }
@@ -126,6 +126,7 @@
     .steps li { margin-bottom: 6px; padding-left: 4px; }
     .shot { margin: 28px auto; text-align: center; }
     .shot img { max-width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--gray-light); box-shadow: 0 20px 60px rgba(0,0,0,.08); background: #fff; }
+    .shot.video video { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--gray-light); box-shadow: 0 20px 60px rgba(0,0,0,.08); background: #fff; }
     .shot.narrow img { max-width: 360px; width: 100%; }
     .shot figcaption { font-size: 13px; color: var(--text-muted); margin-top: 12px; font-style: italic; }
     .note { background: #fff; border-left: 4px solid var(--green); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 20px 0 0; }
@@ -213,6 +214,7 @@
       <p class="hero-sub" data-l="en">Everything we've shipped, release by release — written from what you'll notice, not from the code.</p>
       <p class="hero-sub" data-l="pt">Tudo o que lançamos, versão por versão — contado pelo que você vai perceber no dia a dia.</p>
       <div class="toc">
+        <a href="#v1-14">1.14 · <span data-l="en">Dec 2026</span><span data-l="pt">dez 2026</span></a>
         <a href="#v1-5">1.5 · <span data-l="en">Oct 2026</span><span data-l="pt">out 2026</span></a>
         <a href="#v1-4">1.4 · <span data-l="en">Sep 2026</span><span data-l="pt">set 2026</span></a>
         <a href="#v1-3">1.3 · <span data-l="en">Sep 2026</span><span data-l="pt">set 2026</span></a>
@@ -222,13 +224,73 @@
     </div>
   </header>
 
+  <!-- 1.14 (with 1.13, the same day) -->
+  <section class="release latest" id="v1-14">
+    <div class="container reveal">
+      <div class="release-head">
+        <span class="version">1.14</span>
+        <span class="release-date" data-l="en">December 17, 2026</span><span class="release-date" data-l="pt">17 de dezembro de 2026</span>
+        <span class="latest-tag" data-l="en">Latest</span><span class="latest-tag" data-l="pt">Mais recente</span>
+      </div>
+      <div data-l="en">
+        <h2><span class="grad">Contextual Intelligence:</span> what you already know, while you talk</h2>
+        <p class="lead">A subject comes back in a meeting, and what was decided about it is in a note from weeks ago. Now that note comes to the screen while you are still in the conversation.</p>
+        <figure class="shot video"><video controls playsinline preload="none" poster="/release-notes/2026-12/poster-en.jpg" width="1280" height="720" aria-label="My-CoMind bringing a past decision to the screen during a meeting, then answering a question"><source src="/release-notes/2026-12/continuity-en.mp4" type="video/mp4"></video><figcaption>79 seconds in the product, with a sample account.</figcaption></figure>
+        <h3>Notes from your memories, while you record</h3>
+        <p>Start Live Capture and talk. When the conversation touches something already in your memories, what you recorded about it shows up with its date, about two seconds after a pause. In a meeting or in a quick voice note.</p>
+        <ul class="points">
+          <li><i class="fas fa-check"></i><span><strong>Always something you recorded.</strong> The note is a line from your memories, never written up for the moment. <strong>Already decided</strong> when it was a decision; <strong>Already known</strong> otherwise.</span></li>
+          <li><i class="fas fa-check"></i><span><strong>Got it</strong> clears it and makes room for the next one. <strong>See source</strong> opens the original note without stopping the recording. <strong>Not relevant</strong> removes it.</span></li>
+          <li><i class="fas fa-check"></i><span>It looks in everything you can open: your memories, the ones shared in your projects and your program's workspaces. A note someone else recorded shows their name.</span></li>
+          <li><i class="fas fa-check"></i><span>No credits: live notes are free.</span></li>
+        </ul>
+        <h3>Ask, without leaving the meeting</h3>
+        <p>Someone asks "any updates on this?" and nothing came up yet. Type the question, or tap <strong>Latest on this subject</strong>. You get a short answer, newest first, every point with its date and source.</p>
+        <ol class="steps">
+          <li>Start <strong>Live Capture</strong>.</li>
+          <li>Type in <strong>Ask your memories</strong> — "What do I know about the launch?" — or tap <strong>Latest on this subject</strong>.</li>
+          <li>Tap a point to see the note it came from.</li>
+        </ol>
+        <div class="note"><p>Each answer costs 2 credits. When nothing is recorded about the subject, nothing is charged. The recording carries on while you ask.</p></div>
+        <h3>Also in this release</h3>
+        <ul class="points">
+          <li><i class="fas fa-check"></i><span>While you record, time and Stop stay in one bar at the top, and the rest of the screen goes to the conversation.</span></li>
+        </ul>
+      </div>
+      <div data-l="pt">
+        <h2><span class="grad">Contextual Intelligence:</span> o que você já sabe, enquanto você fala</h2>
+        <p class="lead">Um assunto volta numa reunião, e o que foi decidido sobre ele está numa nota de semanas atrás. Agora essa nota aparece na tela enquanto você ainda está na conversa.</p>
+        <figure class="shot video"><video controls playsinline preload="none" poster="/release-notes/2026-12/poster-pt.jpg" width="1280" height="720" aria-label="O My-CoMind trazendo uma decisão antiga para a tela durante uma reunião e depois respondendo uma pergunta"><source src="/release-notes/2026-12/continuity-pt.mp4" type="video/mp4"></video><figcaption>O produto em funcionamento, com uma conta de exemplo.</figcaption></figure>
+        <h3>Notas das suas memórias, enquanto você grava</h3>
+        <p>Comece o Live Capture e converse. Quando a conversa toca em algo que já está nas suas memórias, o que você registrou aparece com a data, cerca de dois segundos depois de uma pausa. Numa reunião ou numa nota de voz rápida.</p>
+        <ul class="points">
+          <li><i class="fas fa-check"></i><span><strong>Sempre algo que você registrou.</strong> A nota é uma linha das suas memórias, nunca um texto escrito na hora. <strong>Already decided</strong> quando foi uma decisão; <strong>Already known</strong> nos outros casos.</span></li>
+          <li><i class="fas fa-check"></i><span><strong>Got it</strong> tira a nota e abre espaço para a próxima. <strong>See source</strong> abre a nota original sem parar a gravação. <strong>Not relevant</strong> remove.</span></li>
+          <li><i class="fas fa-check"></i><span>Procura em tudo o que você pode abrir: suas memórias, as compartilhadas nos seus projetos e os workspaces do seu programa. Uma nota registrada por outra pessoa mostra o nome dela.</span></li>
+          <li><i class="fas fa-check"></i><span>Sem créditos: as notas ao vivo são grátis.</span></li>
+        </ul>
+        <h3>Pergunte, sem sair da reunião</h3>
+        <p>Alguém pergunta "quais as atualizações sobre isso?" e nada apareceu ainda. Digite a pergunta, ou toque em <strong>Latest on this subject</strong>. Você recebe uma resposta curta, do mais recente para o mais antigo, cada ponto com data e fonte.</p>
+        <ol class="steps">
+          <li>Comece o <strong>Live Capture</strong>.</li>
+          <li>Escreva em <strong>Ask your memories</strong> — "o que eu sei sobre o lançamento?" — ou toque em <strong>Latest on this subject</strong>.</li>
+          <li>Toque num ponto para ver a nota de onde ele veio.</li>
+        </ol>
+        <div class="note"><p>Cada resposta custa 2 créditos. Quando não há nada registrado sobre o assunto, nada é cobrado. A gravação continua enquanto você pergunta.</p></div>
+        <h3>Também nesta versão</h3>
+        <ul class="points">
+          <li><i class="fas fa-check"></i><span>Durante a gravação, o tempo e o Stop ficam numa barra no topo, e o resto da tela fica para a conversa.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- 1.5 -->
-  <section class="release latest" id="v1-5">
+  <section class="release" id="v1-5">
     <div class="container reveal">
       <div class="release-head">
         <span class="version">1.5</span>
         <span class="release-date" data-l="en">October 5, 2026</span><span class="release-date" data-l="pt">5 de outubro de 2026</span>
-        <span class="latest-tag" data-l="en">Latest</span><span class="latest-tag" data-l="pt">Mais recente</span>
       </div>
 
       <div data-l="en">
