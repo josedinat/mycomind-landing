@@ -90,7 +90,8 @@
       <a href="/faq" data-match="/faq">FAQ</a>
     </div>
     <div class="mc-actions">
-      <a href="https://app.my-comind.com/" class="mc-cta" target="_blank" rel="noopener">Get Started Free</a>
+      <a href="https://app.my-comind.com/login" class="mc-signin" data-track="nav_login">Log in</a>
+      <a href="https://app.my-comind.com/signup" class="mc-cta" data-track="nav_signup">Get Started Free</a>
       <button type="button" class="mc-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mc-panel">
         <span></span><span></span><span></span>
       </button>
@@ -101,7 +102,8 @@
     <a href="/pricing" data-match="/pricing">Pricing</a>
     <a href="/faq" data-match="/faq">FAQ</a>
     <div class="mc-panel-actions">
-      <a href="https://app.my-comind.com/" class="mc-cta" target="_blank" rel="noopener">Get Started Free</a>
+      <a href="https://app.my-comind.com/login" class="mc-signin" data-track="nav_login_mobile">Log in</a>
+      <a href="https://app.my-comind.com/signup" class="mc-cta" data-track="nav_signup_mobile">Get Started Free</a>
     </div>
   </div>
 </header>
@@ -121,7 +123,7 @@
           <h2>Free</h2>
           <p class="who">For trying it on your own conversations.</p>
           <div class="price">CA$0</div>
-          <div class="credits">30 credits / month</div>
+          <div class="credits">30 credits / month · ~60 min of Live Capture or 60 notes</div>
           <ul>
             <li><i class="fas fa-check"></i>Record meetings, write notes, upload documents</li>
             <li><i class="fas fa-check"></i>A living page for every topic, with decisions and open points</li>
@@ -129,15 +131,15 @@
             <li><i class="fas fa-check"></i>See when your thinking on something changed</li>
             <li><i class="fas fa-check"></i>Microsoft Teams and Fireflies meetings</li>
           </ul>
-          <a href="https://app.my-comind.com/" class="btn btn-ghost" target="_blank" rel="noopener">Get Started Free</a>
+          <a href="https://app.my-comind.com/signup" class="btn btn-ghost">Get Started Free</a>
         </div>
 
         <div class="plan featured">
           <span class="flag">Everything unlocked</span>
           <h2>Full Access</h2>
-          <p class="who">For people who follow many clients, candidates or projects.</p>
+          <p class="who">For individual founders, mentors and consultants following multiple clients or projects.</p>
           <div class="price">CA$14.90 <small>/ month</small></div>
-          <div class="credits">350 credits / month</div>
+          <div class="credits">350 credits / month · ~14 hrs of Live Capture or hundreds of notes &amp; questions</div>
           <ul>
             <li><i class="fas fa-check"></i>Everything in Free</li>
             <li><i class="fas fa-check"></i>Unlimited organizations and projects — one page per client or person</li>
@@ -146,25 +148,26 @@
             <li><i class="fas fa-check"></i>Voice stress readings in your meetings</li>
             <li><i class="fas fa-check"></i>Cognitive Map</li>
           </ul>
-          <a href="https://app.my-comind.com/" class="btn btn-solid" target="_blank" rel="noopener">Get Started Free</a>
+          <a href="https://app.my-comind.com/signup?plan=standard" class="btn btn-solid">Start Full Access</a>
         </div>
 
         <div class="plan">
           <h2>Teams &amp; Programs</h2>
-          <p class="who">For accelerators, mentoring programs and teams that give access to their people.</p>
+          <p class="who">Institutional continuity for accelerators, mentoring cohorts, and project teams.</p>
           <div class="price">CA$35 <small>/ person / month</small></div>
           <div class="credits">350 credits per person · minimum 5 seats</div>
           <ul>
             <li><i class="fas fa-check"></i>Full Access for every seat</li>
-            <li><i class="fas fa-check"></i>You manage seats and billing in one place</li>
-            <li><i class="fas fa-check"></i>You never see anyone's memories — only what they choose to share</li>
-            <li><i class="fas fa-check"></i>Shared work can stay with the program when someone leaves</li>
+            <li><i class="fas fa-check"></i>Centralized seat admin, single invoice, and instant seat reassignment</li>
+            <li><i class="fas fa-check"></i>Workspace custody &amp; clean handover when a mentor or team member rotates out</li>
+            <li><i class="fas fa-check"></i>Program-wide cross-project oversight — without ever seeing anyone's private notes</li>
+            <li><i class="fas fa-check"></i>SSO (Microsoft / Okta) setup, Teams rollout &amp; cohort onboarding support</li>
           </ul>
           <a href="/contact" class="btn btn-ghost">Talk to us</a>
         </div>
       </div>
 
-      <p class="note">Need more in a busy month? <strong>Add 100 credits for CA$6</strong> — a one-time top-up, no plan change. Credits measure the AI work: a recorded meeting costs by the minute, a note or a question costs a fraction of a credit, and <strong>reading everything already generated is always free</strong>.</p>
+      <p class="note">Need more in a busy month? <strong>Add 100 credits for CA$6</strong> — a one-time top-up, no plan change. Exact credit usage: <strong>Live Capture</strong> uses 4 credits per 10-minute block (+1 credit to finalize), a <strong>written note</strong> uses 0.5 credit, an <strong>imported transcript</strong> uses 1 credit, and an <strong>AI question, document upload, or calendar briefing</strong> uses 2 credits. <strong>Live recall cards during meetings and reading everything already generated are always free.</strong></p>
 
       <div class="compare">
         <table>
@@ -177,7 +180,9 @@
             <tr><td>One page per client, candidate or project</td><td class="n">—</td><td class="y"><i class="fas fa-check"></i></td><td class="y"><i class="fas fa-check"></i></td></tr>
             <tr><td>Compare a topic across projects</td><td class="n">—</td><td class="y"><i class="fas fa-check"></i></td><td class="y"><i class="fas fa-check"></i></td></tr>
             <tr><td>Microsoft Teams &amp; Fireflies</td><td class="y"><i class="fas fa-check"></i></td><td class="y"><i class="fas fa-check"></i></td><td class="y"><i class="fas fa-check"></i></td></tr>
-            <tr><td>Seat management and one invoice</td><td class="n">—</td><td class="n">—</td><td class="y"><i class="fas fa-check"></i></td></tr>
+            <tr><td>Centralized seat admin &amp; single invoice</td><td class="n">—</td><td class="n">—</td><td class="y"><i class="fas fa-check"></i></td></tr>
+            <tr><td>Program custody &amp; clean handover when staff leave</td><td class="n">—</td><td class="n">—</td><td class="y"><i class="fas fa-check"></i></td></tr>
+            <tr><td>Cohort onboarding &amp; SSO / Teams rollout support</td><td class="n">—</td><td class="n">—</td><td class="y"><i class="fas fa-check"></i></td></tr>
           </tbody>
         </table>
       </div>
@@ -202,7 +207,7 @@
   <section class="cta">
     <h2>Try it on your next conversation</h2>
     <p>Free plan, no credit card.</p>
-    <a href="https://app.my-comind.com/" class="btn btn-white" target="_blank" rel="noopener">Get Started Free <i class="fas fa-arrow-right"></i></a>
+    <a href="https://app.my-comind.com/signup" class="btn btn-white">Get Started Free <i class="fas fa-arrow-right"></i></a>
   </section>
 
   <!-- SITE-FOOTER:START (generated by tools/sync-chrome.mjs — edit partials/footer.html) -->
@@ -211,7 +216,7 @@
     <div class="mc-footer-brand">
       <a href="/" class="mc-footer-logo" aria-label="My-CoMind home"><img src="/assets/brain-logo.webp" alt="" width="558" height="509"><span class="mc-word">My-Co<span>Mind</span></span></a>
       <p>Cognitive continuity. Preserving how you think, not just what you remember.</p>
-      <p class="mc-entity">MY-COMIND INC. · MyCoMind<br>Ontario, Canada</p>
+      <p class="mc-entity">MY-COMIND INC. · MyCoMind<br>Kitchener-Waterloo, Ontario, Canada</p>
     </div>
     <div class="mc-footer-col">
       <h4>Product</h4>
@@ -233,7 +238,8 @@
     </div>
     <div class="mc-footer-col">
       <h4>Company</h4>
-      <a href="https://app.my-comind.com/" target="_blank" rel="noopener">Get Started Free</a>
+      <a href="https://app.my-comind.com/signup" data-track="footer_signup">Get Started Free</a>
+      <a href="https://app.my-comind.com/login" data-track="footer_login">Log in</a>
       <a href="/contact">Talk to us</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>

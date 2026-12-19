@@ -111,7 +111,7 @@ function page(r) {
           <div class="eyebrow"><i class="fas ${r.icon}"></i> ${L(r.eyebrow)}</div>
           <h1>${L(r.h1)}</h1>
           <p class="sub">${L(r.sub)}</p>
-          <a href="https://app.my-comind.com/" class="btn btn-solid" target="_blank" rel="noopener">${L(['Start for free', 'Comece grátis'])} <i class="fas fa-arrow-right"></i></a>
+          <a href="https://app.my-comind.com/signup" class="btn btn-solid">${L(['Start for free', 'Comece grátis'])} <i class="fas fa-arrow-right"></i></a>
         </div>
         <figure class="shot">
           <img src="/for/images/${r.hero[0]}" width="${r.hero[1]}" height="${r.hero[2]}" alt="${r.hero[3]}">
@@ -128,7 +128,7 @@ function page(r) {
   <section class="cta">
     <h2>${L(r.cta)}</h2>
     <p>${L(['Free plan, no credit card.', 'Plano gratuito, sem cartão.'])}</p>
-    <a href="https://app.my-comind.com/" class="btn btn-white" target="_blank" rel="noopener">${L(['Start for free', 'Comece grátis'])} <i class="fas fa-arrow-right"></i></a>
+    <a href="https://app.my-comind.com/signup" class="btn btn-white">${L(['Start for free', 'Comece grátis'])} <i class="fas fa-arrow-right"></i></a>
   </section>
 
   <section class="other-roles">
